@@ -1,0 +1,15 @@
+mach create "BluePill"
+
+machine LoadPlatformDescription @platforms/cpus/stm32f103.repl
+
+machine LoadPlatformDescriptionFromString """
+led: Miscellaneous.LED @ gpioPortC 13
+    invert: true
+
+gpioPortC:
+    13 -> led@0
+"""
+sysbus LoadELF @C:/hw01/blink_stm32/build/Debug/blink_stm32.elf
+showAnalyzer sysbus.usart1
+logLevel -1 sysbus.gpioPortC.led
+start
