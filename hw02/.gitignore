@@ -1,0 +1,8 @@
+build/
+*.elf
+*.obj
+*.o
+*.bin
+*.hex
+*.map
+*.su

@@ -1,0 +1,13 @@
+using sysbus
+mach create "bluepill"
+machine LoadPlatformDescription @platforms/cpus/stm32f103.repl
+machine LoadPlatformDescriptionFromString "led: Miscellaneous.LED @ gpioPortC 13"
+machine LoadPlatformDescriptionFromString "gpioPortC: { 13 -> led@0 }"
+machine LoadPlatformDescriptionFromString "led2: Miscellaneous.LED @ gpioPortB 12"
+machine LoadPlatformDescriptionFromString "gpioPortB: { 12 -> led2@0 }"
+logLevel -1 sysbus.gpioPortC.led
+logLevel -1 sysbus.gpioPortB.led2
+showAnalyzer usart1
+sysbus LoadELF $ORIGIN/build/NoVolatile/blink2_reg.elf
+nvic Frequency 8000000
+start
