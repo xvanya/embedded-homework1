@@ -1,0 +1,19 @@
+using sysbus
+mach create "bluepill"
+machine LoadPlatformDescription @platforms/cpus/stm32f103.repl
+machine LoadPlatformDescriptionFromString "led: Miscellaneous.LED @ gpioPortC 13"
+machine LoadPlatformDescriptionFromString "gpioPortC: { 13 -> led@0 }"
+machine LoadPlatformDescriptionFromString "led12: Miscellaneous.LED @ gpioPortB 12"
+machine LoadPlatformDescriptionFromString "gpioPortB: { 12 -> led12@0 }"
+machine LoadPlatformDescriptionFromString "led14: Miscellaneous.LED @ gpioPortB 14"
+machine LoadPlatformDescriptionFromString "gpioPortB: { 14 -> led14@0 }"
+machine LoadPlatformDescriptionFromString "led15: Miscellaneous.LED @ gpioPortB 15"
+machine LoadPlatformDescriptionFromString "gpioPortB: { 15 -> led15@0 }"
+logLevel -1 sysbus.gpioPortC.led
+logLevel -1 sysbus.gpioPortB.led12
+logLevel -1 sysbus.gpioPortB.led14
+logLevel -1 sysbus.gpioPortB.led15
+showAnalyzer usart1
+sysbus LoadELF $ORIGIN/build/Debug/pool_drivers.elf
+nvic Frequency 8000000
+start
