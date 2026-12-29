@@ -1,0 +1,32 @@
+using sysbus
+mach create "bluepill"
+
+machine LoadPlatformDescription @platforms/cpus/stm32f103.repl
+machine LoadPlatformDescriptionFromString "led: Miscellaneous.LED @ gpioPortC 13"
+machine LoadPlatformDescriptionFromString "gpioPortC: { 13 -> led@0 }"
+logLevel -1 sysbus.gpioPortC.led
+showAnalyzer usart1
+
+sysbus LoadELF $ORIGIN/build/Debug/number_reader.elf
+nvic Frequency 8000000
+
+# Сценарій перевірки: "42\n", "300\n", "\n", "7x", далі тиша
+emulation RunFor "0.3"
+sysbus.usart1 WriteChar 0x34
+sysbus.usart1 WriteChar 0x32
+sysbus.usart1 WriteChar 0x0A
+
+emulation RunFor "0.3"
+sysbus.usart1 WriteChar 0x33
+sysbus.usart1 WriteChar 0x30
+sysbus.usart1 WriteChar 0x30
+sysbus.usart1 WriteChar 0x0A
+
+emulation RunFor "0.3"
+sysbus.usart1 WriteChar 0x0A
+
+emulation RunFor "0.3"
+sysbus.usart1 WriteChar 0x37
+sysbus.usart1 WriteChar 0x78
+
+start

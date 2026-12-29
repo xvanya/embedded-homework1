@@ -1,0 +1,10 @@
+using sysbus
+mach create "bluepill"
+machine LoadPlatformDescription @platforms/cpus/stm32f103.repl
+machine LoadPlatformDescriptionFromString "led: Miscellaneous.LED @ gpioPortC 13"
+machine LoadPlatformDescriptionFromString "gpioPortC: { 13 -> led@0 }"
+logLevel -1 sysbus.gpioPortC.led
+showAnalyzer usart1
+sysbus LoadELF $ORIGIN/build/Release/number_reader.elf
+nvic Frequency 8000000
+start
